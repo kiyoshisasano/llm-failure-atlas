@@ -395,7 +395,7 @@ The pattern set and causal graph are versioned and extensible. New patterns can 
 | Test | Result | Reproduce |
 |---|---|---|
 | Evaluation dataset (10 cases, ground truth) | Precision/recall/F1, root accuracy, path match | `python evaluation/run_eval.py` |
-| Validation set (30 scenarios, 9 categories, 30 human annotations) | Automatic error classification + human cross-reference | `python validation/run_real_eval.py` |
+| Validation set (30 hand-written telemetry scenarios, 9 categories, 30 author-written annotations — annotator: `system_analysis`, not independent human annotators) | Automatic error classification + cross-reference with author-written annotations | `python validation/run_real_eval.py` |
 | Regression | 10/10 PASS | |
 | False positive (healthy telemetry) | 7/7 PASS (0 domain failures) | |
 | Cross-model (GPT-4o-mini, Claude Haiku, Gemini Flash) | 9/9 PASS, identical telemetry across `watch()` and `diagnose()` | [Cross-Model Validation](docs/cross_model_validation.md) |
