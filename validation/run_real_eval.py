@@ -125,7 +125,7 @@ def weak_signal_checks(scenario: dict, matcher_output: list,
 # ---------------------------------------------------------------------------
 
 def load_annotations(annotations_dir: Path) -> dict:
-    """Load human annotations keyed by scenario_id."""
+    """Load annotations (author-written, annotator: system_analysis) keyed by scenario_id."""
     annotations = {}
     for path in annotations_dir.glob("*.json"):
         with open(path, encoding="utf-8") as f:
@@ -271,7 +271,7 @@ def main():
             "classified_errors": classified_errors,
         }
 
-        # Attach human annotation if available
+        # Attach annotation if available (author-written; key name kept for compatibility)
         if sid in annotations:
             entry["human_annotation"] = annotations[sid]
 
