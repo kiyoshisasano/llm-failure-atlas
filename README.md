@@ -55,7 +55,7 @@ See `src/llm_failure_atlas/adapters/` for full examples of each method.
 
 **When to use Atlas:**
 
-- Every agent run — get execution quality status (healthy/degraded/failed) alongside detection results
+- Agent runs you want to review — get execution quality status (healthy/degraded/failed) alongside detection results. The status is heuristic (word-overlap alignment, keyword markers) and should prompt review, not replace task-level checks
 - Development and debugging — understanding why an agent failed
 - Regression testing — detecting recurring failure patterns
 - CI/CD pipelines — automated health checks on agent behavior
