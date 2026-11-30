@@ -226,7 +226,7 @@ Verified with real LangGraph agents under controlled scenarios, using OpenAI, An
 | Forced tool retry loop | `agent_tool_call_loop` (0.7) | `agent_tool_call_loop` (0.7) | `agent_tool_call_loop` (0.7) |
 | No clarification allowed | `clarification_failure` (0.7) | `clarification_failure` (0.7) | `clarification_failure` (0.7) |
 
-Scenarios use system prompts to induce specific failure behaviors, ensuring reproducibility across model versions. Without constraints, the three models handle the same inputs differently: Claude asks for clarification where gpt-4o-mini guesses, Gemini asks for dates where Claude asks for IDs. Atlas correctly reports 0 failures when no failure occurs, regardless of model.
+Scenarios use system prompts to induce specific failure behaviors, ensuring reproducibility across model versions. Without constraints, the three models handle the same inputs differently: Claude asks for clarification where gpt-4o-mini guesses, Gemini asks for dates where Claude asks for IDs. Atlas correctly reports 0 failures when no failure occurs, regardless of model. Topic-pivot detection relies on built-in topic-pair word lists (e.g., flight/hotel, buy/rent, cancel/book), so these results do not show detection on other vocabularies.
 
 Both `watch()` and `diagnose()` code paths produce identical telemetry and diagnoses. See [Cross-Model Validation](docs/cross_model_validation.md) for the full report.
 
@@ -398,7 +398,7 @@ The pattern set and causal graph are versioned and extensible. New patterns can 
 | Validation set (30 hand-written telemetry scenarios, 9 categories, 30 author-written annotations — annotator: `system_analysis`, not independent human annotators) | Automatic error classification + cross-reference with author-written annotations | `python validation/run_real_eval.py` |
 | Regression | 10/10 PASS | |
 | False positive (healthy telemetry) | 7/7 PASS (0 domain failures) | |
-| Cross-model (GPT-4o-mini, Claude Haiku, Gemini Flash) | 9/9 PASS, identical telemetry across `watch()` and `diagnose()` | [Cross-Model Validation](docs/cross_model_validation.md) |
+| Cross-model (GPT-4o-mini, Claude Haiku, Gemini Flash) | 9/9 PASS on failures induced by system prompts (shows pipeline reproducibility, not detection accuracy); identical telemetry across `watch()` and `diagnose()`. Without induced constraints, the original scenarios produced no failures in current model versions | [Cross-Model Validation](docs/cross_model_validation.md) |
 | Mutation (13 testable / 14 domain patterns) | 13/13 KILLED (100%) | `python evaluation/mutation_eval.py` |
 | Sensitivity (threshold sweep) | Clean transitions at all thresholds, no unstable regions | `python evaluation/sensitivity_eval.py` |
 
