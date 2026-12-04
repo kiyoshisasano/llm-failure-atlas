@@ -3,9 +3,8 @@
 ## What This Tool Can Do
 
 - **Detect 17 failure patterns** from agent telemetry using deterministic rules (no ML, no LLM calls)
-- **Identify root causes** via a causal graph (17 nodes, 15 edges)
-- **Propose fixes** from predefined templates with confidence-based gating
-- **Explain failures** with context, risk level, and recommendations
+- **Provide a causal graph** for interpreting relationships between failure patterns
+- **Support root cause diagnosis, fix proposals, and explanations** through integration with [agent-failure-debugger](https://github.com/kiyoshisasano/agent-failure-debugger)
 - **Work with multiple frameworks** via adapters (LangChain, LangSmith, CrewAI, Redis demo)
 - **Run entirely offline** — no API keys needed for detection and diagnosis
 
