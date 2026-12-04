@@ -165,7 +165,7 @@ This is useful for understanding how detection works, testing custom adapters, o
 
 ## Causal Graph
 
-You don't need to memorize this graph. The tool traverses it for you and reports the root cause automatically.
+Atlas defines the causal relationships between failure patterns. The Debugger traverses this graph to identify and rank candidate root causes based on detected failures and supporting evidence.
 
 ```mermaid
 graph TD
